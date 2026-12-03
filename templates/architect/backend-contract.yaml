@@ -1,0 +1,18 @@
+id: backend-contract
+title: "Backend contract for {item}"
+lane: backend-contract
+goal: "Add or tighten backend contract behavior for {item} without adding app-specific branches."
+write_scope:
+  - "{backend_root}/contracts/**"
+  - "{backend_root}/tests/**"
+forbidden_scope:
+  - "{frontend_root}/**"
+  - "{backend_root}/infra/**"
+input_contracts:
+  - "Existing backend contract and domain boundaries."
+output_contracts:
+  - "Contract behavior is explicit, tested, and backward-compatible unless stated."
+affected_tests:
+  - "cd {backend_root} && pytest -q"
+acceptance:
+  - "Backend tests pass and contract changes have focused coverage."

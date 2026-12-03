@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "modules": [
+    {"module_id": "agents", "owner_domain": "agent-prompts", "module_owner": "orchx-control-plane", "paths": ["agents/**"]},
+    {"module_id": "cli", "owner_domain": "command-interface", "module_owner": "orchx-control-plane", "paths": ["src/orchx/cli/**"]},
+    {"module_id": "config", "owner_domain": "configuration", "module_owner": "orchx-control-plane", "paths": ["src/orchx/config/**", "config.toml"]},
+    {"module_id": "core-entrypoints", "owner_domain": "command-interface", "module_owner": "orchx-control-plane", "paths": ["src/orchx/*.py"]},
+    {"module_id": "domains-execution", "owner_domain": "execution-domain", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/execution/**"]},
+    {"module_id": "domains-monitoring", "owner_domain": "monitoring-domain", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/monitoring/**"]},
+    {"module_id": "domains-root", "owner_domain": "domain-contracts", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/*"]},
+    {"module_id": "domains-planning", "owner_domain": "planning-domain", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/planning/**"]},
+    {"module_id": "domains-state", "owner_domain": "state-domain", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/state/**"]},
+    {"module_id": "domains-supervision", "owner_domain": "supervision-domain", "module_owner": "orchx-control-plane", "paths": ["src/orchx/domains/supervision/**"]},
+    {"module_id": "docs", "owner_domain": "documentation", "module_owner": "orchx-control-plane", "paths": ["docs/**"]},
+    {"module_id": "execution", "owner_domain": "worker-execution", "module_owner": "orchx-control-plane", "paths": ["src/orchx/execution/**"]},
+    {"module_id": "knowledge", "owner_domain": "context-knowledge", "module_owner": "orchx-control-plane", "paths": ["src/orchx/knowledge/**"]},
+    {"module_id": "missions", "owner_domain": "mission-authoring", "module_owner": "orchx-control-plane", "paths": ["missions/**", "profiles/**/missions/**"]},
+    {"module_id": "monitoring", "owner_domain": "monitoring", "module_owner": "orchx-control-plane", "paths": ["src/orchx/monitoring/**", "web/**"]},
+    {"module_id": "planning", "owner_domain": "planning", "module_owner": "orchx-control-plane", "paths": ["src/orchx/planning/**"]},
+    {"module_id": "policy", "owner_domain": "policy", "module_owner": "orchx-control-plane", "paths": ["src/orchx/policy/**"]},
+    {"module_id": "prompts", "owner_domain": "prompt-registry", "module_owner": "orchx-control-plane", "paths": ["src/orchx/prompts/**", "templates/**"]},
+    {"module_id": "pyproject", "owner_domain": "configuration", "module_owner": "orchx-control-plane", "paths": ["pyproject.toml"]},
+    {"module_id": "runtime", "owner_domain": "runtime", "module_owner": "orchx-control-plane", "paths": ["src/orchx/runtime/**"]},
+    {"module_id": "scripts", "owner_domain": "shell-entrypoints", "module_owner": "orchx-control-plane", "paths": ["scripts/**"]},
+    {"module_id": "shared", "owner_domain": "shared-utilities", "module_owner": "orchx-control-plane", "paths": ["src/orchx/shared/**"]},
+    {"module_id": "state", "owner_domain": "state-repository", "module_owner": "orchx-control-plane", "paths": ["src/orchx/state/**"]},
+    {"module_id": "supervision", "owner_domain": "supervision", "module_owner": "orchx-control-plane", "paths": ["src/orchx/supervision/**"]},
+    {"module_id": "tests", "owner_domain": "test-suite", "module_owner": "orchx-control-plane", "paths": ["tests/**"]},
+    {"module_id": "tools", "owner_domain": "tooling", "module_owner": "orchx-control-plane", "paths": ["src/orchx/tools/**"]},
+    {"module_id": "root-package", "owner_domain": "package", "module_owner": "orchx-control-plane", "paths": ["README.md", "README.zh-CN.md", "README.ja.md", "AGENTS.md", "LICENSE", ".github/**", ".gitignore"]}
+  ]
+}

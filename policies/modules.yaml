@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "modules": {
+    "root": {
+      "owner": "orchx-root-owner",
+      "paths": ["src/orchx/__init__.py", "AGENTS.md", "README.md", "README.zh-CN.md", "README.ja.md", "LICENSE", "pyproject.toml", ".gitignore", ".github/**"],
+      "allowed_deps": []
+    },
+    "docs": {
+      "owner": "orchx-docs-owner",
+      "paths": [
+        "docs/**"
+      ],
+      "allowed_deps": []
+    },
+    "cli": {
+      "owner": "orchx-cli-owner",
+      "paths": ["src/orchx/__main__.py", "src/orchx/cli/**"],
+      "allowed_deps": ["config", "domains", "execution", "knowledge", "monitoring", "planning", "policy", "prompts", "shared", "state", "supervision", "tools"]
+    },
+    "config": {
+      "owner": "orchx-config-owner",
+      "paths": ["src/orchx/config/**", "config.toml"],
+      "allowed_deps": ["shared"]
+    },
+    "domains": {
+      "owner": "orchx-domains-owner",
+      "paths": ["src/orchx/domains/__init__.py"],
+      "allowed_deps": []
+    },
+    "execution": {
+      "owner": "orchx-execution-owner",
+      "paths": ["src/orchx/execution/**", "src/orchx/domains/execution/**"],
+      "allowed_deps": ["config", "domains", "knowledge", "planning", "policy", "prompts", "shared", "state", "supervision", "tools"]
+    },
+    "state": {
+      "owner": "orchx-state-owner",
+      "paths": ["src/orchx/state/**", "src/orchx/domains/state/**"],
+      "allowed_deps": ["config", "domains", "policy", "shared"]
+    },
+    "supervision": {
+      "owner": "orchx-supervision-owner",
+      "paths": ["src/orchx/supervision/**", "src/orchx/domains/supervision/**"],
+      "allowed_deps": ["config", "domains", "execution", "knowledge", "monitoring", "planning", "policy", "prompts", "shared", "state", "tools"]
+    },
+    "planning": {
+      "owner": "orchx-planning-owner",
+      "paths": ["src/orchx/planning/**", "src/orchx/domains/planning/**"],
+      "allowed_deps": ["config", "domains", "execution", "knowledge", "policy", "shared", "state", "supervision", "tools"]
+    },
+    "monitoring": {
+      "owner": "orchx-monitoring-owner",
+      "paths": ["src/orchx/monitoring/**", "src/orchx/domains/monitoring/**", "src/orchx/monitor_server.py", "web/**"],
+      "allowed_deps": ["config", "execution", "knowledge", "monitoring", "planning", "policy", "prompts", "shared", "state", "supervision", "tools"]
+    },
+    "prompts": {
+      "owner": "orchx-prompts-owner",
+      "paths": ["src/orchx/prompts/**", "templates/**", "agents/**"],
+      "allowed_deps": ["shared"]
+    },
+    "scripts": {
+      "owner": "orchx-runtime-owner",
+      "paths": ["scripts/**"],
+      "allowed_deps": ["config", "execution", "policy", "prompts", "shared", "state"]
+    },
+    "missions": {
+      "owner": "orchx-missions-owner",
+      "paths": ["missions/**"],
+      "allowed_deps": []
+    },
+    "knowledge": {
+      "owner": "orchx-knowledge-owner",
+      "paths": ["src/orchx/knowledge/**"],
+      "allowed_deps": ["shared", "state"]
+    },
+    "runtime": {
+      "owner": "orchx-runtime-owner",
+      "paths": ["src/orchx/runtime/**"],
+      "allowed_deps": ["config", "execution", "shared", "state"]
+    },
+    "tools": {
+      "owner": "orchx-tools-owner",
+      "paths": ["src/orchx/tools/**"],
+      "allowed_deps": ["config", "execution", "knowledge", "shared", "state"]
+    },
+    "policy": {
+      "owner": "orchx-policy-owner",
+      "paths": ["src/orchx/policy/**", "policies/**"],
+      "allowed_deps": ["shared"],
+      "detector_ids": [
+        "visible-write-browser-evidence",
+        "no-worker-self-report",
+        "historical-evidence-freeze",
+        "capability-residual"
+      ],
+      "approval_categories": ["scope", "evidence", "detector", "override"]
+    },
+    "shared": {
+      "owner": "orchx-shared-owner",
+      "paths": ["src/orchx/shared/**"],
+      "allowed_deps": []
+    }
+  },
+  "forbidden_import_prefixes": {
+    "src/orchx": [
+      "profiles/example"
+    ],
+    "scripts": [
+      "profiles/example"
+    ]
+  }
+}

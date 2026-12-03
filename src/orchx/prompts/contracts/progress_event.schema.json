@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrchX progress event marker",
+  "type": "object",
+  "required": ["kind"],
+  "properties": {
+    "kind": {"type": "string"},
+    "phase": {"type": "string"},
+    "summary": {"type": "string"},
+    "cmd": {"type": "string"},
+    "status": {"type": "string"},
+    "reason": {"type": "string"},
+    "needs": {"type": "string"},
+    "exit": {"type": "integer"}
+  },
+  "additionalProperties": true
+}

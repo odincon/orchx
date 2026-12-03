@@ -1,0 +1,233 @@
+# OrchX standalone configuration (example)
+#
+# Replace [profile] and [workspace] with your own target repository before running workers.
+
+[orchx]
+name = "OrchX"
+state_dir = "state"
+missions_dir = "profiles/example/missions"
+self_missions_dir = "profiles/example/missions"
+templates_dir = "templates"
+web_dir = "web"
+
+[profile]
+id = "example"
+dir = "profiles/example"
+name = "Example Workspace Profile"
+description = "Generic starter profile demonstrating OrchX task cards, boundaries, and verification contracts."
+task_source = "example"
+default_sprint = 1
+prompt_context_file = "context.md"
+
+[workspace]
+name = "example"
+root = "."
+roots = []
+target = "."
+reference = "."
+contracts = "docs"
+runtime_root = "."
+
+[context]
+packs_dir = "state/context-packs"
+artifacts_dir = "state/context"
+acceptance_dir = "state/acceptance"
+
+[shadow]
+root = "state/shadow"
+index_file = "index.json"
+auto_refresh = true
+max_file_bytes = 120000
+max_files = 50000
+skip_dirs = [
+  ".env",
+  ".env.development",
+  ".env.local",
+  ".env.production",
+  ".env.test",
+  ".git",
+  ".venv",
+  "__pycache__",
+  "build",
+  "coverage",
+  "dist",
+  "node_modules",
+  "site-packages",
+  "state",
+  "target",
+  "venv",
+]
+
+[codex]
+model = "gpt-5.4"
+reasoning_effort = "high"
+reasoning_summary = "auto"
+execution_mode = "sandbox"
+trust_level = "full-auto"
+# execution_mode:
+#   sandbox: default workspace-write sandbox
+#   no-sandbox / danger-full-access: trusted host only; verify with `orchx preflight --mode both --allow-no-sandbox`
+
+[worker]
+default_provider = "codex"
+
+[worker.local_models]
+enabled = false
+
+[worker.router]
+enabled = false
+implementation_provider = "codex"
+high_risk_provider = "codex"
+review_provider = "claude"
+concurrent_provider = "claude"
+review_lanes = ["audit", "browser", "evidence", "gate", "review", "verifier"]
+high_risk_terms = ["auth", "boundary", "contract", "fake_success", "provider", "runtime", "sandbox", "security"]
+
+[worker.providers.codex]
+adapter = "codex"
+model = "gpt-5.4"
+reasoning_effort = "high"
+reasoning_summary = "auto"
+execution_mode = "sandbox"
+
+[worker.providers.claude]
+adapter = "claude"
+command = "claude"
+model = "sonnet"
+permission_mode = "bypassPermissions"
+boundary_grade = "soft_isolated"
+
+[trace]
+record_raw_events = true
+allow_hidden_payload_preview = false
+hidden_thinking = "redact"
+
+[assistant]
+timeout_seconds = 120
+
+[team]
+default_workers = 2
+session_name = "orchx"
+verify_interval = 60
+
+[governance]
+# Autonomous mode treats isolated workspaces as the implementation boundary.
+# Hard gates stay limited to forbidden paths, provider/workspace availability,
+# dependency order, sync-back conflicts, and final review.
+mode = "autonomous"
+
+[dispatch]
+# Supervisor-side wave planning uses this when --parallel is omitted.
+parallel = 2
+# Workers run in isolated per-task workspaces before guarded write_scope sync-back.
+worker_workspace_mode = "isolated"
+isolated_workspace_enabled = true
+isolated_workspace_strategy = "git_worktree"
+isolated_workspace_root = "state/workspaces"
+isolated_workspace_keep = "on_failure"
+isolated_workspace_exclude = [
+  ".git",
+  ".venv",
+  "venv",
+  "node_modules",
+  "dist",
+  "build",
+  "coverage",
+  ".logs",
+  ".e2e/artifacts",
+  ".claude",
+  ".codex",
+  ".ssh",
+  ".pytest_cache",
+  ".ruff_cache",
+  "__pycache__",
+  "*.tar",
+  "*.tar.gz",
+  "*.tgz",
+  "*.zip",
+  "*.db",
+  "*.db-shm",
+  "*.db-wal",
+  "*.sqlite",
+  "*.sqlite-shm",
+  "*.sqlite-wal",
+  "*.sqlite3",
+  "*.sqlite3-shm",
+  "*.sqlite3-wal",
+]
+allow_shared_worktree_parallel = false
+lane_limits = {}
+
+[scope]
+forbidden_defaults = [
+  "**/.env*",
+  "**/.ssh/**",
+  "**/.codex/**",
+  "**/.claude/**",
+  "**/.aws/**",
+  "**/.kube/**",
+  "**/node_modules/**",
+  "**/.venv/**",
+  "state/logs/**",
+  "state/workspaces/**",
+  "state/provider-homes/**",
+]
+
+[dispatch.dependency_mounts]
+# Optional per-worker dependency sharing for isolated workspaces.
+enabled = false
+mode = "symlink"
+mounts = []
+# Example:
+# mounts = [
+#   { name = "backend-venv", source = "/path/to/repo/backend/.venv", target = "backend/.venv", required = false },
+#   { name = "web-node-modules", source = "/path/to/repo/web/node_modules", target = "web/node_modules", required = false },
+# ]
+
+[supervision]
+no_write_heartbeat_notice_seconds = 300
+
+[autopilot]
+positioning_docs = ["README.md"]
+browser_smoke_commands = []
+
+[autopilot.click_verifier]
+enabled = false
+agent = "browser-click-verifier"
+env_file = ".e2e/click-verifier.env"
+max_retries = 1
+retry_delay_seconds = 2
+preflight_urls = []
+preflight_timeout_seconds = 30
+preflight_interval_seconds = 1
+commands = []
+
+[autopilot.click_verifier.test_account]
+email = "orchx-click-verifier@example.com"
+username = "orchx-click-verifier"
+
+[mission_registration]
+affected_test_rules = [
+  { name = "example-docs-output", match_any = ["docs/EXAMPLE_AUDIT.md"], command = "test -f docs/EXAMPLE_AUDIT.md" },
+]
+
+[sprint_modules]
+sprint_1 = [
+  "example-s1-contract-baseline",
+]
+
+[branches]
+pattern = "orchx/worker-{name}"
+base = "main"
+
+[monitor]
+host = "127.0.0.1"
+port = 38765
+refresh_seconds = 2
+control_enabled = true
+auth_required = "auto"
+
+[logging]
+dir = "state/logs"
+level = "info"
+audit_prompts = true

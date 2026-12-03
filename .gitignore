@@ -1,0 +1,38 @@
+# Embedded workspaces managed by OrchX, not part of OrchX itself.
+/projects/
+/.dogfood/
+
+# Runtime state, generated reports, logs, and local archives.
+/state/
+/backups/
+/runtime-archives/
+*.log
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Secrets and local environment files.
+.env
+.env.*
+!.env.example
+
+# Local Python/Node build artifacts.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+dist/
+build/
+
+# Local editor, agent, and OS noise.
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.codex/
+.agents/

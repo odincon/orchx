@@ -1,0 +1,2 @@
+{"event_id":"ev-redacted-000001","seq":1,"kind":"task","source":"fixture","message":"redacted task event","level":"info","timestamp":"2026-07-23T00:00:00+00:00","worker_id":"worker-redacted","task_id":"task-redacted","provenance":"fixture","confidence":"high","fingerprint":"redacted","dedupe_key":"redacted","prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","content_hash":"intentionally-invalid","chain_hash":"intentionally-invalid"}
+{"fixture":"truncated-redacted-event"

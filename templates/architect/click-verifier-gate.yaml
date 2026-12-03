@@ -1,0 +1,17 @@
+id: click-verifier-gate
+title: "Click verifier gate for {item}"
+lane: verification-click-gate
+goal: "Verify {item} with browser/static evidence without changing product behavior."
+write_scope:
+  - "{click_verifier}"
+forbidden_scope:
+  - "{backend_root}/**"
+  - "{frontend_root}/src/**"
+input_contracts:
+  - "Existing user-facing behavior and task acceptance."
+output_contracts:
+  - "Click/static report records observed behavior and failure classification."
+affected_tests:
+  - "bash scripts/run-click-verifier.sh"
+acceptance:
+  - "Browser/static verifier passes and records evidence for {item}."

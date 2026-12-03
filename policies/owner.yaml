@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "modules": {
+    "execution": {
+      "owner": "orchx-execution-owner",
+      "paths": ["src/orchx/execution/**", "src/orchx/domains/execution/**"]
+    },
+    "state": {
+      "owner": "orchx-state-owner",
+      "paths": ["src/orchx/state/**", "src/orchx/domains/state/**"]
+    },
+    "supervision": {
+      "owner": "orchx-supervision-owner",
+      "paths": ["src/orchx/supervision/**", "src/orchx/domains/supervision/**"]
+    },
+    "planning": {
+      "owner": "orchx-planning-owner",
+      "paths": ["src/orchx/planning/**", "src/orchx/domains/planning/**"]
+    },
+    "monitoring": {
+      "owner": "orchx-monitoring-owner",
+      "paths": ["src/orchx/monitoring/**", "src/orchx/domains/monitoring/**", "web/**"]
+    },
+    "prompts": {
+      "owner": "orchx-prompts-owner",
+      "paths": ["src/orchx/prompts/**", "templates/**", "agents/**"]
+    },
+    "knowledge": {
+      "owner": "orchx-knowledge-owner",
+      "paths": ["src/orchx/knowledge/**"]
+    },
+    "runtime": {
+      "owner": "orchx-runtime-owner",
+      "paths": ["src/orchx/runtime/**"]
+    },
+    "tools": {
+      "owner": "orchx-tools-owner",
+      "paths": ["src/orchx/tools/**"]
+    },
+    "policy": {
+      "owner": "orchx-policy-owner",
+      "paths": ["src/orchx/policy/**", "policies/**"]
+    },
+    "shared": {
+      "owner": "orchx-shared-owner",
+      "paths": ["src/orchx/shared/**"]
+    }
+  }
+}

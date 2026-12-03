@@ -1,0 +1,18 @@
+id: refactor-gate
+title: "Refactor gate for {item}"
+lane: refactor-gate
+goal: "Consolidate {item} without changing observable behavior."
+write_scope:
+  - "{source_root}/**"
+  - "tests/**"
+forbidden_scope:
+  - "config.toml"
+  - "state/**"
+input_contracts:
+  - "Current public behavior and tests are the source of truth."
+output_contracts:
+  - "No behavior change except documented cleanup."
+affected_tests:
+  - "pytest -q"
+acceptance:
+  - "Existing tests pass and diff removes duplication or clarifies ownership."

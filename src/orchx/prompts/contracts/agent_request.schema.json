@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrchX agent request marker",
+  "type": "object",
+  "required": ["request_type", "summary", "reason"],
+  "properties": {
+    "request_type": {"type": "string"},
+    "target_module": {"type": "string"},
+    "summary": {"type": "string"},
+    "reason": {"type": "string"},
+    "requested_contract": {"type": "object"},
+    "affected_interfaces": {"type": "array", "items": {"type": "string"}},
+    "risk": {"type": "string"}
+  },
+  "additionalProperties": true
+}

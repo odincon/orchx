@@ -1,0 +1,357 @@
+/* OrchX AppShell — layout, sidebar, statusbar, primitives */
+
+@import './tokens.css';
+
+/* ── Root shell ────────────────────────────────────────────── */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: 1fr var(--statusbar-h);
+  grid-template-areas:
+    'side main'
+    'bar  bar';
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-0);
+  color: var(--fg-0);
+}
+
+.shell__side {
+  grid-area: side;
+  border-right: var(--border-thin);
+  background: var(--bg-1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shell__main {
+  grid-area: main;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shell__bar {
+  grid-area: bar;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+
+.side-brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--border-thin);
+  user-select: none;
+}
+
+.side-brand__mark {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+.side-brand__meta {
+  font-size: var(--fs-xs);
+  color: var(--fg-2);
+  text-transform: lowercase;
+}
+
+.side-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-2) 0;
+}
+
+.side-nav__section {
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.side-nav__item {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: var(--sp-2);
+  align-items: center;
+  padding: 6px var(--sp-4);
+  color: var(--fg-1);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--fs-md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.side-nav__item:hover {
+  background: var(--bg-2);
+  color: var(--fg-0);
+}
+
+.side-nav__item.is-active {
+  background: var(--bg-2);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.side-nav__key {
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.side-nav__icon {
+  color: var(--fg-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+  font-weight: 600;
+}
+
+.side-nav__item.is-active .side-nav__icon {
+  color: var(--accent);
+}
+
+.side-foot {
+  padding: var(--sp-3) var(--sp-4);
+  border-top: var(--border-thin);
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── StatusBar ────────────────────────────────────────────── */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  height: var(--statusbar-h);
+  background: var(--bg-inset);
+  border-top: var(--border-thin);
+  font-size: var(--fs-xs);
+  color: var(--fg-1);
+  padding: 0 var(--sp-3);
+  gap: var(--sp-3);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+.statusbar__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--sp-2);
+  border-right: var(--border-thin);
+  height: 100%;
+}
+
+.statusbar__cell:last-child {
+  border-right: none;
+  margin-left: auto;
+}
+
+.statusbar__cell--dim {
+  color: var(--fg-2);
+}
+
+.statusbar__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--muted);
+}
+
+.statusbar__dot.live {
+  background: var(--pass);
+  box-shadow: 0 0 6px var(--pass);
+}
+
+.statusbar__dot.polling {
+  background: var(--warn);
+}
+
+.statusbar__dot.error,
+.statusbar__dot.connecting {
+  background: var(--block);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── View container (wraps route content) ────────────────── */
+
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.view__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: var(--border-thin);
+  background: var(--bg-1);
+  height: var(--header-h);
+}
+
+.view__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.view__title::before {
+  content: '# ';
+  color: var(--fg-3);
+  font-weight: 400;
+}
+
+.view__subtitle {
+  font-size: var(--fs-xs);
+  color: var(--fg-2);
+  margin-left: var(--sp-3);
+}
+
+.view__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.view__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--sp-4);
+}
+
+/* ── Status chip (6-char fixed-width) ─────────────────────── */
+
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 56px;
+  text-align: center;
+}
+
+.chip--pass  { color: var(--pass);  background: var(--pass-bg);  border-color: var(--pass); }
+.chip--warn  { color: var(--warn);  background: var(--warn-bg);  border-color: var(--warn); }
+.chip--block { color: var(--block); background: var(--block-bg); border-color: var(--block); }
+.chip--info  { color: var(--info);  background: var(--info-bg);  border-color: var(--info); }
+.chip--muted { color: var(--muted); background: var(--muted-bg); border-color: var(--muted); }
+
+/* ── Utility: ASCII dividers ──────────────────────────────── */
+
+.ascii-rule {
+  color: var(--border-2);
+  user-select: none;
+  letter-spacing: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 4px;
+  border: 1px solid var(--border-2);
+  color: var(--fg-1);
+  background: var(--bg-2);
+  min-width: 16px;
+  text-align: center;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+  color: var(--fg-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+  gap: var(--sp-2);
+  border: 1px dashed var(--border-1);
+}
+
+.empty__title {
+  color: var(--fg-1);
+  font-size: var(--fs-md);
+}
+
+/* ── Global banners ───────────────────────────────────────── */
+
+.banner {
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: var(--border-thin);
+  font-size: var(--fs-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner--error {
+  background: var(--block-bg);
+  color: var(--block);
+  border-bottom-color: var(--block);
+}
+
+/* ── Cheatsheet overlay ───────────────────────────────────── */
+
+.cheat-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.cheat-panel {
+  background: var(--bg-1);
+  border: var(--border-strong);
+  min-width: 420px;
+  max-width: 640px;
+  padding: var(--sp-4);
+}
+
+.cheat-panel h3 {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-lg);
+  color: var(--accent);
+}
+
+.cheat-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+}

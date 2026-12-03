@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "modules": {
+    "cli": ["config", "domains", "execution", "knowledge", "monitoring", "planning", "shared", "state", "supervision"],
+    "execution": ["config", "domains", "knowledge", "planning", "policy", "prompts", "shared", "state"],
+    "state": ["config", "domains", "policy", "shared"],
+    "supervision": ["config", "domains", "execution", "knowledge", "planning", "policy", "shared", "state"],
+    "planning": ["config", "domains", "execution", "policy", "shared", "state", "supervision"],
+    "monitoring": ["config", "execution", "planning", "policy", "shared", "state", "supervision"],
+    "prompts": ["shared"],
+    "knowledge": ["shared", "state"],
+    "policy": [],
+    "shared": []
+  },
+  "forbidden_import_prefixes": {}
+}

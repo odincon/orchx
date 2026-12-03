@@ -1,0 +1,19 @@
+id: mvp-feature
+title: "MVP feature slice for {item}"
+lane: feature
+goal: "Implement a bounded MVP feature slice for {item}."
+write_scope:
+  - "{source_root}/**"
+  - "tests/**"
+forbidden_scope:
+  - "config.toml"
+  - "state/**"
+  - ".env*"
+input_contracts:
+  - "Current product plan and existing public contracts."
+output_contracts:
+  - "Feature slice has tests and does not introduce a second truth source."
+affected_tests:
+  - "pytest -q"
+acceptance:
+  - "Focused and full verification pass for {item}."

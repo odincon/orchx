@@ -1,0 +1,19 @@
+id: frontend-surface
+title: "Frontend surface for {item}"
+lane: frontend-surface
+goal: "Implement the frontend surface for {item} using existing app-facing contracts."
+write_scope:
+  - "{frontend_root}/src/**"
+forbidden_scope:
+  - "{backend_root}/**"
+  - "{frontend_root}/src/**/internal/**"
+input_contracts:
+  - "Existing frontend services, SDK facades, and public UI state."
+output_contracts:
+  - "User-facing UI consumes existing contracts without private backend coupling."
+affected_tests:
+  - "cd {frontend_root} && npm run check:boundary"
+  - "cd {frontend_root} && npx tsc --noEmit --pretty false"
+  - "cd {frontend_root} && npm run build"
+acceptance:
+  - "Frontend build/type/boundary gates pass for {item}."
